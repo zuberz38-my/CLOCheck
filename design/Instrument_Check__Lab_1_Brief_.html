@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Instrument Check — CLOCheck | UniKL BMI</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary": "#ffffff",
+            "secondary": "#a73a00",
+            "on-error": "#ffffff",
+            "tertiary-container": "#2a1700",
+            "surface-container-high": "#e6e8ea",
+            "background": "#f7f9fb",
+            "surface-dim": "#d8dadc",
+            "on-primary-fixed": "#131b2e",
+            "surface-variant": "#e0e3e5",
+            "on-primary-container": "#7c839b",
+            "tertiary-fixed": "#ffddb8",
+            "secondary-container": "#fd651e",
+            "on-error-container": "#93000a",
+            "on-surface-variant": "#45464d",
+            "surface-tint": "#565e74",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#e0e3e5",
+            "primary-fixed-dim": "#bec6e0",
+            "primary-container": "#131b2e",
+            "on-secondary-fixed-variant": "#7f2b00",
+            "on-tertiary-container": "#b87500",
+            "surface": "#f7f9fb",
+            "secondary-fixed-dim": "#ffb599",
+            "tertiary-fixed-dim": "#ffb95f",
+            "on-tertiary-fixed": "#2a1700",
+            "on-secondary-container": "#571a00",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "surface-container": "#eceef0",
+            "primary": "#000000",
+            "inverse-primary": "#bec6e0",
+            "outline": "#76777d",
+            "secondary-fixed": "#ffdbce",
+            "on-primary-fixed-variant": "#3f465c",
+            "surface-container-low": "#f2f4f6",
+            "on-background": "#191c1e",
+            "inverse-surface": "#2d3133",
+            "surface-bright": "#f7f9fb",
+            "tertiary": "#000000",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6",
+            "on-surface": "#191c1e",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#dae2fd",
+            "on-secondary-fixed": "#370e00",
+            "on-tertiary-fixed-variant": "#653e00",
+            "outline-variant": "#c6c6cd"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "title-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 8px 32px rgba(15, 23, 42, 0.06);
+    }
+    .badge-pass {
+      background-color: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    .badge-warning {
+      background-color: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+    .badge-fail {
+      background-color: #fff1f2;
+      color: #9f1239;
+      border: 1px solid #fecdd3;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-6 h-16 bg-surface-container-lowest/80 dark:bg-primary-container/80 backdrop-blur-md border-b border-outline-variant/40 dark:border-outline/40 shadow-sm">
+<div class="flex items-center gap-3">
+<button aria-label="Toggle navigation" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all duration-200" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-title-md text-title-md font-bold">
+          C
+        </div>
+<span class="font-title-lg text-title-lg font-bold text-primary dark:text-inverse-primary tracking-tight">CLOCheck | UniKL BMI</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md">
+        BMB23303
+      </span>
+<span class="hidden md:inline-flex items-center px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md">
+        Course Leader
+      </span>
+<button aria-label="Notifications" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary-container"></span>
+</button>
+<img alt="Dr. Ahmad Razak profile avatar" class="w-9 h-9 rounded-full object-cover border border-outline-variant/60" data-alt="A professional studio portrait of Dr. Ahmad Razak, a Malaysian male engineering lecturer in his early forties wearing a crisp dark navy blazer over a light collared shirt, set against a soft frosted light-mode studio background with subtle ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6bk4FKebGUQRhEfKATl4P3fz1VkOlr4rUZB2CbY4FWh35AwHBaE2u_MWxWnx78itft46Ivw-EsKuK2Gf0i9bHUBu3SRLzHLaK3HLQJyM_azuw8A8YpWriUaTAWsaWUp2aWM3ozVKX3f4AQTWefhFqbNSuTT6t7x2QmfcWT-mJKqojcwbrFlx6HsGJ81jjnzW6efNnkx7hDN5CEf-4AKeWqJEKCm89uIhQTrNO7Cs"/>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 bottom-0 w-64 z-30 hidden lg:flex flex-col justify-between p-4 bg-surface-container-lowest/80 dark:bg-primary-container/80 backdrop-blur-md border-r border-outline-variant/40 dark:border-outline/40 shadow-sm" id="side-nav">
+<div class="space-y-6">
+<!-- Course Header -->
+<div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-low/80 border border-outline-variant/40">
+<img alt="UniKL BMI BMB23303 course badge" class="w-10 h-10 rounded-lg object-cover shrink-0" data-alt="A clean modern academic course badge icon for UniKL BMI BMB23303 Biomedical Instrumentation featuring minimalist geometric wave lines in deep navy and burnt orange on a crisp white frosted background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDepum_3F-9AdT1frnnxwCgP1Mw62NGT3TKit4wlt7vPnRvAYOXmhNXNeE5XWrSFhyNfs3_eBGCg3EnHqZ5oY0PDgqTOwTiU92lWecfWABAW31o5Gal10hxVPoJK8Cir9rkbRLTLrvnl_p16NCOdvxose9MPX852C79z8-BPutxT05B3INwg2TPKKhi9jRHOJouWy6HCGfDY4TCN5PxuH0e_cR2WjOUghoUw9KSsYc"/>
+<div class="min-w-0">
+<div class="font-title-md text-title-md font-bold text-primary dark:text-inverse-primary truncate">BMB23303</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate">Oct 2026 Semester</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Course Navigation" class="space-y-1">
+<a class="flex items-center gap-3 py-2.5 text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface rounded-lg active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="home">home</span>
+<span>Home</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface rounded-lg active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="timeline">timeline</span>
+<span>Timeline &amp; Course Map</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2.5 text-primary dark:text-inverse-primary font-bold border-l-4 border-secondary dark:border-secondary-container pl-3 bg-surface-container/60 rounded-r-lg active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="fact_check" data-weight="fill" style="font-variation-settings: 'FILL' 1;">fact_check</span>
+<span>Instrument Check</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface rounded-lg active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="upload_file">upload_file</span>
+<span>Submissions</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface rounded-lg active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="grading">grading</span>
+<span>Marking Studio</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface rounded-lg active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="analytics">analytics</span>
+<span>CLO Analytics</span>
+</a>
+</nav>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low/80 border border-outline-variant/40">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Audit Readiness</span>
+<span class="font-label-sm text-label-sm text-secondary tabular-nums">67%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 67%;"></div>
+</div>
+<p class="mt-2 font-body-sm text-body-sm text-on-surface-variant">1 open Fail blocks release</p>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-64 min-h-[calc(100vh-4rem)] p-4 sm:p-6 space-y-6">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant mb-1">
+<span>BMB23303</span>
+<span>/</span>
+<span>Instrument Check</span>
+<span>/</span>
+<span class="text-on-surface">Laboratory 1 Assessment Brief</span>
+</div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Laboratory 1 Assessment Brief — Instrument Check</h1>
+</div>
+<div class="flex flex-wrap items-center gap-2.5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-label-md text-label-md badge-fail">
+<span class="material-symbols-outlined text-[14px]" data-icon="error">error</span>
+<span>1 Fail</span>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-label-md text-label-md badge-warning">
+<span class="material-symbols-outlined text-[14px]" data-icon="warning">warning</span>
+<span>2 Warnings</span>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-label-md text-label-md badge-pass">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+<span>6 Pass</span>
+</span>
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all duration-200" id="recheck-btn" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="refresh">refresh</span>
+<span>Re-run Check</span>
+</button>
+</div>
+</div>
+<!-- Split-Screen Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<!-- Left Pane: Frosted-Glass Document Viewer (5 cols on xl) -->
+<section class="xl:col-span-5 glass-card rounded-xl overflow-hidden flex flex-col">
+<!-- Document Toolbar -->
+<div class="flex items-center justify-between px-4 py-3 bg-surface-container-low/70 border-b border-outline-variant/40">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-secondary" data-icon="description">description</span>
+<span class="font-label-md text-label-md text-on-surface truncate">BMB23303_Lab1_Brief_Oct2026.pdf</span>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<button aria-label="Zoom out" class="p-1 rounded hover:bg-surface-container text-on-surface-variant" id="zoom-out" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="zoom_out">zoom_out</span>
+</button>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums px-1" id="zoom-level">100%</span>
+<button aria-label="Zoom in" class="p-1 rounded hover:bg-surface-container text-on-surface-variant" id="zoom-in" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="zoom_in">zoom_in</span>
+</button>
+</div>
+</div>
+<!-- Document Body -->
+<div class="p-6 space-y-5 bg-surface-container-lowest/60 transition-transform origin-top duration-200" id="doc-viewer-content">
+<!-- UniKL BMI Document Header -->
+<div class="border-b border-outline-variant/50 pb-4 flex items-start justify-between gap-4">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Universiti Kuala Lumpur British Malaysian Institute</p>
+<h2 class="font-title-lg text-title-lg text-on-surface mt-1">Laboratory 1 Assessment Brief</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">BMB23303 — Biomedical Instrumentation</p>
+</div>
+<span class="px-2.5 py-1 rounded bg-primary-fixed text-on-primary-fixed font-label-md text-label-md shrink-0">
+              15% Weight
+            </span>
+</div>
+<!-- Key Metadata Grid -->
+<div class="grid grid-cols-2 gap-3 p-3.5 rounded-lg bg-surface-container-low/80 border border-outline-variant/40">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Target CLO</div>
+<div class="font-label-lg text-label-lg text-on-surface mt-0.5">CLO2 (Practical &amp; Analysis)</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Assessment Window</div>
+<div class="font-label-lg text-label-lg text-on-surface mt-0.5 tabular-nums">16–28 Nov 2026</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Coversheet Deadline</div>
+<div class="font-label-lg text-label-lg text-on-surface mt-0.5 tabular-nums">20 Nov 2026, 17:00</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Total Marks</div>
+<div class="font-label-lg text-label-lg text-on-surface mt-0.5 tabular-nums">100 Marks (15%)</div>
+</div>
+</div>
+<!-- Tasks 1-3 Breakdown -->
+<div>
+<h3 class="font-label-md text-label-md text-on-surface mb-2.5">Assessment Tasks &amp; Mark Distribution</h3>
+<div class="border border-outline-variant/50 rounded-lg overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/50">
+<th class="py-2 px-3 font-label-sm text-label-sm text-on-surface-variant">Task</th>
+<th class="py-2 px-3 font-label-sm text-label-sm text-on-surface-variant">Description</th>
+<th class="py-2 px-3 font-label-sm text-label-sm text-on-surface-variant text-right">Marks</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/40 font-body-sm text-body-sm">
+<tr>
+<td class="py-2.5 px-3 font-medium text-on-surface">Task 1</td>
+<td class="py-2.5 px-3 text-on-surface-variant">Identify medical devices</td>
+<td class="py-2.5 px-3 text-right font-medium text-on-surface tabular-nums">30</td>
+</tr>
+<tr>
+<td class="py-2.5 px-3 font-medium text-on-surface">Task 2</td>
+<td class="py-2.5 px-3 text-on-surface-variant">Operate equipment &amp; performance test</td>
+<td class="py-2.5 px-3 text-right font-medium text-on-surface tabular-nums">45</td>
+</tr>
+<tr>
+<td class="py-2.5 px-3 font-medium text-on-surface">Task 3</td>
+<td class="py-2.5 px-3 text-on-surface-variant">Conclusion &amp; references</td>
+<td class="py-2.5 px-3 text-right font-medium text-on-surface tabular-nums">25</td>
+</tr>
+</tbody>
+<tfoot>
+<tr class="bg-surface-container-low/70 border-t border-outline-variant/50 font-label-md text-label-md">
+<td class="py-2 px-3 text-on-surface" colspan="2">Total</td>
+<td class="py-2 px-3 text-right text-on-surface tabular-nums">100</td>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+<!-- Document Sign-off Box -->
+<div class="grid grid-cols-3 gap-2.5 pt-2">
+<div class="p-2.5 rounded-lg border border-outline-variant/50 bg-surface-container-low/50">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Prepared by</div>
+<div class="font-body-sm text-body-sm text-on-surface mt-1">Dr. Ahmad Razak</div>
+</div>
+<div class="p-2.5 rounded-lg border border-outline-variant/50 bg-surface-container-low/50">
+<div class="font-label-sm text-label-sm text-on-surface-variant">QSC / AQAC</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1 italic">Pending</div>
+</div>
+<div class="p-2.5 rounded-lg border border-error/40 bg-error-container/30">
+<div class="font-label-sm text-label-sm text-error">PC / HOS Validation</div>
+<div class="font-body-sm text-body-sm text-error mt-1 font-medium">[ Blank ]</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Pane: Compliance Checklist, AI Review & Approval Workflow (7 cols on xl) -->
+<div class="xl:col-span-7 space-y-6">
+<!-- Traffic-Light Compliance Checklist -->
+<section class="glass-card rounded-xl p-6 space-y-4">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Deterministic Compliance Checklist</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Automated rule verification against UniKL BMI &amp; EAC/ETAC standards (IC-01 to IC-09)</p>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="filter-btn px-2.5 py-1 rounded-md font-label-sm text-label-sm bg-primary-container text-on-primary" data-filter="all" type="button">All (9)</button>
+<button class="filter-btn px-2.5 py-1 rounded-md font-label-sm text-label-sm bg-surface-container text-on-surface-variant hover:bg-surface-container-high" data-filter="issues" type="button">Issues (3)</button>
+</div>
+</div>
+<div class="divide-y divide-outline-variant/40" id="checklist-items">
+<!-- IC-01 -->
+<div class="checklist-row py-3 flex items-start justify-between gap-4" data-status="pass">
+<div class="flex items-start gap-3">
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums w-12 shrink-0 pt-0.5">IC-01</span>
+<div>
+<div class="font-body-md text-body-md font-medium text-on-surface">Course Code &amp; Semester Metadata</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">BMB23303 matches Oct 2026 LMS registry.</div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-sm text-label-sm badge-pass shrink-0">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+<span>Pass</span>
+</span>
+</div>
+<!-- IC-02 -->
+<div class="checklist-row py-3 flex items-start justify-between gap-4" data-status="pass">
+<div class="flex items-start gap-3">
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums w-12 shrink-0 pt-0.5">IC-02</span>
+<div>
+<div class="font-body-md text-body-md font-medium text-on-surface">CLO2 Mapping &amp; Constructive Alignment</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Laboratory 1 mapped to CLO2 per Course Information.</div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-sm text-label-sm badge-pass shrink-0">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+<span>Pass</span>
+</span>
+</div>
+<!-- IC-03 -->
+<div class="checklist-row py-3 flex items-start justify-between gap-4" data-status="pass">
+<div class="flex items-start gap-3">
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums w-12 shrink-0 pt-0.5">IC-03</span>
+<div>
+<div class="font-body-md text-body-md font-medium text-on-surface">Assessment Weightage Consistency</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">15% weightage matches syllabus distribution.</div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-sm text-label-sm badge-pass shrink-0">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+<span>Pass</span>
+</span>
+</div>
+<!-- IC-04 -->
+<div class="checklist-row py-3 flex items-start justify-between gap-4" data-status="pass">
+<div class="flex items-start gap-3">
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums w-12 shrink-0 pt-0.5">IC-04</span>
+<div>
+<div class="font-body-md text-body-md font-medium text-on-surface">Task &amp; Rubric Mark Sum</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Tasks 1–3 (30 + 45 + 25) sum to exactly 100 marks.</div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-sm text-label-sm badge-pass shrink-0">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+<span>Pass</span>
+</span>
+</div>
+<!-- IC-05 -->
+<div class="checklist-row py-3 flex items-start justify-between gap-4" data-status="pass">
+<div class="flex items-start gap-3">
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums w-12 shrink-0 pt-0.5">IC-05</span>
+<div>
+<div class="font-body-md text-body-md font-medium text-on-surface">Coversheet Submission Deadline</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">20 Nov 2026 17:00 specified with clear timestamp.</div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-sm text-label-sm badge-pass shrink-0">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+<span>Pass</span>
+</span>
+</div>
+<!-- IC-06 -->
+<div class="checklist-row py-3 flex items-start justify-between gap-4" data-status="pass">
+<div class="flex items-start gap-3">
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums w-12 shrink-0 pt-0.5">IC-06</span>
+<div>
+<div class="font-body-md text-body-md font-medium text-on-surface">Safety &amp; Equipment Instructions</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Biomedical lab safety protocol referenced in Task 2.</div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-sm text-label-sm badge-pass shrink-0">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+<span>Pass</span>
+</span>
+</div>
+<!-- IC-07 -->
+<div class="checklist-row py-3 flex items-start justify-between gap-4" data-status="warning">
+<div class="flex items-start gap-3">
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums w-12 shrink-0 pt-0.5">IC-07</span>
+<div>
+<div class="font-body-md text-body-md font-medium text-on-surface">Academic Calendar Window Check</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Window ends 28 Nov in W7 (overlaps with Mid-Sem Break).</div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-sm text-label-sm badge-warning shrink-0">
+<span class="material-symbols-outlined text-[14px]" data-icon="warning">warning</span>
+<span>Warning</span>
+</span>
+</div>
+<!-- IC-08 -->
+<div class="checklist-row py-3 flex items-start justify-between gap-4" data-status="warning">
+<div class="flex items-start gap-3">
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums w-12 shrink-0 pt-0.5">IC-08</span>
+<div>
+<div class="font-body-md text-body-md font-medium text-on-surface">Coversheet &amp; Course Name Consistency</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">28 Nov vs 20 Nov &amp; course name mismatch detected.</div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-sm text-label-sm badge-warning shrink-0">
+<span class="material-symbols-outlined text-[14px]" data-icon="warning">warning</span>
+<span>Warning</span>
+</span>
+</div>
+<!-- IC-09 -->
+<div class="checklist-row py-3 flex items-start justify-between gap-4" data-status="fail">
+<div class="flex items-start gap-3">
+<span class="font-label-md text-label-md text-error tabular-nums w-12 shrink-0 pt-0.5">IC-09</span>
+<div>
+<div class="font-body-md text-body-md font-medium text-on-surface">PC/HOS Validation Sign-Off</div>
+<div class="font-body-sm text-body-sm text-error">PC/HOS validation box is blank.</div>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-label-sm text-label-sm badge-fail shrink-0">
+<span class="material-symbols-outlined text-[14px]" data-icon="error">error</span>
+<span>Fail</span>
+</span>
+</div>
+</div>
+</section>
+<!-- AI Alignment Review Card (Suggestive Only) -->
+<section class="glass-card rounded-xl p-5 border-l-4 border-secondary-container">
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary" data-icon="auto_awesome">auto_awesome</span>
+<h2 class="font-title-md text-title-md text-on-surface">AI Alignment Review</h2>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">
+              Suggestive Only
+            </span>
+</div>
+<p class="mt-2.5 font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Task 2 (<span class="font-medium text-on-surface">Operate equipment &amp; performance test — 45 marks</span>) strongly aligns with <span class="font-medium text-on-surface">CLO2</span> psychomotor and analytical outcomes. Consider clarifying whether the 20 Nov 17:00 coversheet deadline applies to Task 1 pre-lab or the full report to resolve the IC-08 date ambiguity.
+          </p>
+</section>
+<!-- Approval Workflow Stepper & Sign-Off -->
+<section class="glass-card rounded-xl p-6 space-y-6">
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Approval Workflow</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Track verification, validation, and release status</p>
+</div>
+<!-- Stepper -->
+<div class="overflow-x-auto pb-2">
+<ol class="flex items-center min-w-[600px] justify-between">
+<li class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" data-icon="check">check</span>
+</span>
+<span class="font-label-md text-label-md text-on-surface">Draft</span>
+</li>
+<li class="flex-1 h-0.5 bg-primary-container mx-2"></li>
+<li class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" data-icon="check">check</span>
+</span>
+<span class="font-label-md text-label-md text-on-surface">Checked</span>
+</li>
+<li class="flex-1 h-0.5 bg-outline-variant mx-2"></li>
+<li class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary flex items-center justify-center font-label-sm text-label-sm">3</span>
+<span class="font-label-md text-label-md text-secondary font-bold">Pending Verification</span>
+</li>
+<li class="flex-1 h-0.5 bg-outline-variant mx-2"></li>
+<li class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-label-sm text-label-sm">4</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Pending Validation</span>
+</li>
+<li class="flex-1 h-0.5 bg-outline-variant mx-2"></li>
+<li class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-label-sm text-label-sm">5</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Approved</span>
+</li>
+<li class="flex-1 h-0.5 bg-outline-variant mx-2"></li>
+<li class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-label-sm text-label-sm">6</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Released</span>
+</li>
+</ol>
+</div>
+<!-- Sign-Off Inputs -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="qsc-verifier">QSC / AQAC Verifier</label>
+<input class="w-full rounded-lg border-outline-variant bg-surface-container-lowest/90 font-body-md text-body-md text-on-surface focus:border-secondary focus:ring-secondary" id="qsc-verifier" placeholder="Enter verifier name or staff ID" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="pc-validator">PC / HOS Validator</label>
+<input class="w-full rounded-lg border-outline-variant bg-surface-container-lowest/90 font-body-md text-body-md text-on-surface focus:border-secondary focus:ring-secondary" id="pc-validator" placeholder="Pending PC/HOS sign-off" type="text"/>
+</div>
+</div>
+<!-- Course Leader Override Reason -->
+<div class="p-4 rounded-lg bg-error-container/30 border border-error/30 space-y-2">
+<div class="flex items-center justify-between gap-2">
+<label class="font-label-md text-label-md text-on-surface" for="override-reason">
+                Course Leader Override Reason <span class="text-error">*</span>
+</label>
+<span class="font-label-sm text-label-sm text-error">Required to release with open Fail (IC-09)</span>
+</div>
+<textarea class="w-full rounded-lg border-outline-variant bg-surface-container-lowest/90 font-body-md text-body-md text-on-surface focus:border-secondary focus:ring-secondary" id="override-reason" placeholder="Provide justification if releasing before PC/HOS validation box is completed..." rows="2"></textarea>
+</div>
+<!-- Action Footer -->
+<div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+<button class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-lowest/80 text-on-surface font-label-md text-label-md hover:bg-surface-container active:scale-95 transition-all duration-200" type="button">
+              Save Draft
+            </button>
+<button class="px-5 py-2 rounded-lg bg-secondary-container text-on-secondary font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all duration-200" id="release-btn" type="button">
+              Release Assessment Brief
+            </button>
+</div>
+<p class="hidden font-body-sm text-body-sm text-error text-right" id="release-feedback"></p>
+</section>
+</div>
+</div>
+</main>
+<script>
+    // Mobile sidebar toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const sideNav = document.getElementById('side-nav');
+    if (mobileMenuBtn && sideNav) {
+      mobileMenuBtn.addEventListener('click', () => {
+        sideNav.classList.toggle('hidden');
+        sideNav.classList.toggle('flex');
+      });
+    }
+
+    // Document zoom controls
+    let currentZoom = 100;
+    const zoomLevelEl = document.getElementById('zoom-level');
+    const docContentEl = document.getElementById('doc-viewer-content');
+    document.getElementById('zoom-in').addEventListener('click', () => {
+      if (currentZoom < 120) {
+        currentZoom += 10;
+        zoomLevelEl.textContent = currentZoom + '%';
+        docContentEl.style.transform = `scale(${currentZoom / 100})`;
+      }
+    });
+    document.getElementById('zoom-out').addEventListener('click', () => {
+      if (currentZoom > 80) {
+        currentZoom -= 10;
+        zoomLevelEl.textContent = currentZoom + '%';
+        docContentEl.style.transform = `scale(${currentZoom / 100})`;
+      }
+    });
+
+    // Checklist filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const checklistRows = document.querySelectorAll('.checklist-row');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-primary-container', 'text-on-primary');
+          b.classList.add('bg-surface-container', 'text-on-surface-variant');
+        });
+        btn.classList.add('bg-primary-container', 'text-on-primary');
+        btn.classList.remove('bg-surface-container', 'text-on-surface-variant');
+
+        const filter = btn.dataset.filter;
+        checklistRows.forEach(row => {
+          if (filter === 'all' || row.dataset.status !== 'pass') {
+            row.classList.remove('hidden');
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Override validation on Release
+    const releaseBtn = document.getElementById('release-btn');
+    const overrideInput = document.getElementById('override-reason');
+    const releaseFeedback = document.getElementById('release-feedback');
+    releaseBtn.addEventListener('click', () => {
+      if (!overrideInput.value.trim()) {
+        releaseFeedback.textContent = 'Cannot release: Course Leader Override Reason is required while IC-09 (Fail) is open.';
+        releaseFeedback.classList.remove('hidden');
+        overrideInput.focus();
+      } else {
+        releaseFeedback.textContent = 'Override recorded. Brief queued for release.';
+        releaseFeedback.classList.remove('hidden', 'text-error');
+        releaseFeedback.classList.add('text-on-surface');
+      }
+    });
+  </script>
+</body></html>

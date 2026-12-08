@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CLOCheck | UniKL BMI — Assessment Timeline &amp; Course Map</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary": "#ffffff",
+            "secondary": "#a73a00",
+            "on-error": "#ffffff",
+            "tertiary-container": "#2a1700",
+            "surface-container-high": "#e6e8ea",
+            "background": "#f7f9fb",
+            "surface-dim": "#d8dadc",
+            "on-primary-fixed": "#131b2e",
+            "surface-variant": "#e0e3e5",
+            "on-primary-container": "#7c839b",
+            "tertiary-fixed": "#ffddb8",
+            "secondary-container": "#fd651e",
+            "on-error-container": "#93000a",
+            "on-surface-variant": "#45464d",
+            "surface-tint": "#565e74",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#e0e3e5",
+            "primary-fixed-dim": "#bec6e0",
+            "primary-container": "#131b2e",
+            "on-secondary-fixed-variant": "#7f2b00",
+            "on-tertiary-container": "#b87500",
+            "surface": "#f7f9fb",
+            "secondary-fixed-dim": "#ffb599",
+            "tertiary-fixed-dim": "#ffb95f",
+            "on-tertiary-fixed": "#2a1700",
+            "on-secondary-container": "#571a00",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "surface-container": "#eceef0",
+            "primary": "#000000",
+            "inverse-primary": "#bec6e0",
+            "outline": "#76777d",
+            "secondary-fixed": "#ffdbce",
+            "on-primary-fixed-variant": "#3f465c",
+            "surface-container-low": "#f2f4f6",
+            "on-background": "#191c1e",
+            "inverse-surface": "#2d3133",
+            "surface-bright": "#f7f9fb",
+            "tertiary": "#000000",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6",
+            "on-surface": "#191c1e",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#dae2fd",
+            "on-secondary-fixed": "#370e00",
+            "on-tertiary-fixed-variant": "#653e00",
+            "outline-variant": "#c6c6cd"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "title-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 8px 32px rgba(15, 23, 42, 0.06);
+    }
+    .glass-card-elevated {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-6 h-16 bg-surface-container-lowest/80 dark:bg-primary-container/80 backdrop-blur-md border-b border-outline-variant/40 dark:border-outline/40 shadow-sm dark:shadow-none">
+<div class="flex items-center gap-3">
+<button aria-label="Toggle navigation" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all duration-200" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<img alt="UniKL BMI Logo" class="h-9 w-auto object-contain rounded" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW6iYxYHArRnVv3YQq3r2mLi722xzui7CJt4GxmPGB0ioQcSqhinLRaQ5KE0xpfjpo4btFqL47RKwO-jA7MTm1r4B-MXSFsUvR9kJ8MeOzA52rXLkji9ohNH4nJSgE3XSuNfRq8FCK_6769gUaErtwk1G35HPZ9dOYSzqafHxv-wZBUXk6AU_iOTJSxJxnEc1InkTkB5V1mQyx3KjyGKhkKcPp_SsWw1lzEILhIQYPyqfNWgxFnH1p"/>
+<span class="font-title-lg text-title-lg font-bold text-primary dark:text-inverse-primary tracking-tight">CLOCheck | UniKL BMI</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-surface-container text-on-surface font-label-md text-label-md tabular-nums">BMB23303</span>
+<span class="hidden md:inline-flex items-center px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md">Course Leader</span>
+<button aria-label="Notifications" class="relative p-2 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary-container"></span>
+</button>
+<img alt="Dr. Ahmad Razak profile avatar" class="w-9 h-9 rounded-full object-cover border border-outline-variant/60" data-alt="Professional headshot portrait of Dr. Ahmad Razak, an academic engineering lecturer at UniKL BMI wearing smart formal attire with a crisp white shirt and dark navy blazer, set against a softly blurred modern university office background with bright natural light-mode illumination, clean corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCD77i9TbW45bLrMCWkiAdk-oX5PucjoSffdHcuW072fHq8gJBVD81y1vnFjareQPihkbfujFZPyK4KFngo5ouIx49Zn1P5nFm1FVy-dw-rQ7JxA5aQDiXX3b2T06MyifGTbl2NDJNmsUZSdFmQgR26PJgKYyJlunHBM3WsXZHH-aKlsRbCvwGDzdIrgvOlNFfeAZRRdw1Vc22JJnt2fRW9Yp0PEnKMvDEnxk3P9k"/>
+</div>
+</header>
+<div class="flex flex-1">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 bottom-0 w-64 z-30 flex flex-col justify-between p-4 bg-surface-container-lowest/80 dark:bg-primary-container/80 backdrop-blur-md border-r border-outline-variant/40 dark:border-outline/40 shadow-sm dark:shadow-none transform -translate-x-full lg:translate-x-0 transition-transform duration-200" id="side-nav">
+<div class="space-y-6">
+<div class="flex items-center gap-3 px-2 py-2.5 rounded-xl bg-surface-container-low/80 border border-outline-variant/40">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-label-md text-label-md font-bold shrink-0">
+            BMI
+          </div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md font-bold text-primary dark:text-inverse-primary truncate">BMB23303</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Oct 2026 Semester</p>
+</div>
+</div>
+<nav aria-label="Main Navigation" class="space-y-1">
+<a class="flex items-center gap-3 py-2.5 text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface rounded-lg active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">home</span>
+<span>Home</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-primary dark:text-inverse-primary font-bold border-l-4 border-secondary dark:border-secondary-container pl-3 bg-surface-container/60 rounded-r-lg active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">timeline</span>
+<span>Timeline &amp; Course Map</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface rounded-lg active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+<span>Instrument Check</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface rounded-lg active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">upload_file</span>
+<span>Submissions</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface rounded-lg active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">grading</span>
+<span>Marking Studio</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface rounded-lg active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>CLO Analytics</span>
+</a>
+</nav>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low border border-outline-variant/40">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">ECITIE Sync</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+            Live
+          </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Current: <strong class="text-on-surface">W8 (7–13 Dec)</strong></p>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 lg:ml-64 p-4 sm:p-6 space-y-6 max-w-full overflow-x-hidden">
+<!-- Page Header -->
+<section class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">BMB23303</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Oct 2026 Semester</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">Assessment Timeline &amp; Course Map</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Click any CLO card to highlight its aligned assessments, APC conduct dates, and ECITIE release milestones.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<div class="glass-card px-4 py-2.5 rounded-xl flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Total Weight</p>
+<p class="font-title-md text-title-md text-on-surface tabular-nums">100% <span class="text-secondary font-label-md text-label-md">(Valid)</span></p>
+</div>
+</div>
+<button class="hidden px-3.5 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container transition-all duration-200 items-center gap-1.5" id="reset-filter-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">filter_alt_off</span>
+            Show All CLOs
+          </button>
+</div>
+</section>
+<!-- Top Section: Clickable CLO -> PLO -> Assessment -> Week Mapping Cards -->
+<section aria-label="CLO to Assessment Mapping" class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+<!-- CLO1 Card -->
+<button class="clo-card glass-card rounded-xl p-5 text-left transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-secondary-container" data-clo="CLO1" type="button">
+<div class="flex items-start justify-between gap-3 mb-3">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md">CLO1</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">C4</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">PLO1</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums">50%</span>
+</div>
+<div class="flex flex-wrap gap-1.5 mb-3">
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">MQF i</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">SC1</span>
+</div>
+<div class="pt-3 border-t border-outline-variant/40 flex items-center justify-between gap-2">
+<div class="flex items-center gap-1.5 text-on-surface font-body-sm text-body-sm font-medium">
+<span class="material-symbols-outlined text-[16px] text-secondary">quiz</span>
+<span>Quiz 10% + Final Exam 40%</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">W4/W8 · W16–17</span>
+</div>
+</button>
+<!-- CLO2 Card -->
+<button class="clo-card glass-card rounded-xl p-5 text-left transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-secondary-container" data-clo="CLO2" type="button">
+<div class="flex items-start justify-between gap-3 mb-3">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md">CLO2</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">P3</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">PLO4</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums">30%</span>
+</div>
+<div class="flex flex-wrap gap-1.5 mb-3">
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">MQF iii(a)</span>
+</div>
+<div class="pt-3 border-t border-outline-variant/40 flex items-center justify-between gap-2">
+<div class="flex items-center gap-1.5 text-on-surface font-body-sm text-body-sm font-medium">
+<span class="material-symbols-outlined text-[16px] text-secondary">science</span>
+<span>Lab 1 15% + Lab 2 15%</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">W6/W8 · W9/W14</span>
+</div>
+</button>
+<!-- CLO3 Card -->
+<button class="clo-card glass-card rounded-xl p-5 text-left transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-secondary-container" data-clo="CLO3" type="button">
+<div class="flex items-start justify-between gap-3 mb-3">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md">CLO3</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">A3</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">PLO6</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums">20%</span>
+</div>
+<div class="flex flex-wrap gap-1.5 mb-3">
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">MQF iii(b)</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">VBE6</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">SDG9.5</span>
+</div>
+<div class="pt-3 border-t border-outline-variant/40 flex items-center justify-between gap-2">
+<div class="flex items-center gap-1.5 text-on-surface font-body-sm text-body-sm font-medium">
+<span class="material-symbols-outlined text-[16px] text-secondary">assignment</span>
+<span>Assignment 20%</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">W12/W14</span>
+</div>
+</button>
+</section>
+<!-- Legend Bar -->
+<section class="glass-card rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+<div class="flex flex-wrap items-center gap-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="font-label-md text-label-md text-on-surface">APC Conduct</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span>
+<span class="font-label-md text-label-md text-on-surface">ECITIE Release</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed-dim"></span>
+<span class="font-label-md text-label-md text-on-surface">Mid-Semester Break</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="font-label-md text-label-md text-on-surface">Current Week (W8)</span>
+</div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">17-Week Academic Calendar (12 Oct 2026 – 14 Feb 2027)</span>
+</section>
+<!-- Main Section: 17-Week + Mid-Semester Break Academic Calendar Grid -->
+<section aria-label="17-Week Academic Calendar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+<!-- W1 -->
+<article class="week-card glass-card rounded-xl p-4 flex flex-col justify-between gap-3" data-clos="">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">W1</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">12–18 Oct</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Course Briefing &amp; Biomedical Instrumentation Fundamentals</p>
+</div>
+</article>
+<!-- W2 -->
+<article class="week-card glass-card rounded-xl p-4 flex flex-col justify-between gap-3" data-clos="">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">W2</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">19–25 Oct</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Biopotential Electrodes &amp; Signal Acquisition</p>
+</div>
+</article>
+<!-- W3 -->
+<article class="week-card glass-card rounded-xl p-4 flex flex-col justify-between gap-3" data-clos="">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">W3</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">26 Oct–1 Nov</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Amplifiers, Filters &amp; Noise Reduction</p>
+</div>
+</article>
+<!-- W4: Quiz Conduct -->
+<article class="week-card glass-card rounded-xl p-4 flex flex-col justify-between gap-3" data-clos="CLO1">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">W4</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">2–8 Nov</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ECG &amp; Cardiac Monitoring Systems</p>
+</div>
+<div class="flex flex-wrap gap-1.5 pt-2 border-t border-outline-variant/40">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]">quiz</span>
+              APC: Quiz (CLO1)
+            </span>
+</div>
+</article>
+<!-- W5 -->
+<article class="week-card glass-card rounded-xl p-4 flex flex-col justify-between gap-3" data-clos="">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">W5</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">9–15 Nov</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Blood Pressure &amp; Flow Transducers</p>
+</div>
+</article>
+<!-- W6: Lab 1 Conduct -->
+<article class="week-card glass-card rounded-xl p-4 flex flex-col justify-between gap-3" data-clos="CLO2">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">W6</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">16–22 Nov</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Respiratory &amp; Spirometry Instrumentation</p>
+</div>
+<div class="flex flex-wrap gap-1.5 pt-2 border-t border-outline-variant/40">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]">science</span>
+              APC: Lab 1 (CLO2)
+            </span>
+</div>
+</article>
+<!-- W7 -->
+<article class="week-card glass-card rounded-xl p-4 flex flex-col justify-between gap-3" data-clos="">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">W7</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">23–29 Nov</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pulse Oximetry &amp; Optical Sensors</p>
+</div>
+</article>
+<!-- Mid-Semester Break -->
+<article class="week-card rounded-xl p-4 flex flex-col justify-between gap-3 bg-tertiary-fixed/70 border border-tertiary-fixed-dim shadow-sm" data-clos="">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="inline-flex items-center gap-1 font-title-md text-title-md text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-[18px]">event_busy</span>
+                Break
+              </span>
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant tabular-nums">30 Nov–6 Dec</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-tertiary-fixed-variant font-medium">Mid-Semester Break — No Formal Lectures</p>
+</div>
+</article>
+<!-- W8: Current Week + Quiz & Lab 1 ECITIE Release -->
+<article class="week-card glass-card-elevated rounded-xl p-4 flex flex-col justify-between gap-3 ring-2 ring-secondary-container relative" data-clos="CLO1 CLO2">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="inline-flex items-center gap-1 font-title-md text-title-md text-secondary tabular-nums">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">location_on</span>
+                W8 (Current)
+              </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">7–13 Dec</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">Medical Imaging: Ultrasound &amp; X-Ray Principles</p>
+</div>
+<div class="flex flex-wrap gap-1.5 pt-2 border-t border-outline-variant/40">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]">publish</span>
+              ECITIE: Quiz (CLO1)
+            </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]">publish</span>
+              ECITIE: Lab 1 (CLO2)
+            </span>
+</div>
+</article>
+<!-- W9: Lab 2 Conduct -->
+<article class="week-card glass-card rounded-xl p-4 flex flex-col justify-between gap-3" data-clos="CLO2">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">W9</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">14–20 Dec</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">MRI &amp; CT Reconstruction Fundamentals</p>
+</div>
+<div class="flex flex-wrap gap-1.5 pt-2 border-t border-outline-variant/40">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]">science</span>
+              APC: Lab 2 (CLO2)
+            </span>
+</div>
+</article>
+<!-- W10 -->
+<article class="week-card glass-card rounded-xl p-4 flex flex-col justify-between gap-3" data-clos="">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">W10</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">21–27 Dec</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Therapeutic Devices: Defibrillators &amp; Pacemakers</p>
+</div>
+</article>
+<!-- W11 -->
+<article class="week-card glass-card rounded-xl p-4 flex flex-col justify-between gap-3" data-clos="">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">W11</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">28 Dec–3 Jan</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Electrosurgical Units &amp; Infusion Pumps</p>
+</div>
+</article>
+<!-- W12: Assignment Conduct -->
+<article class="week-card glass-card rounded-xl p-4 flex flex-col justify-between gap-3" data-clos="CLO3">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">W12</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">4–10 Jan</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Electrical Safety, IEC 60601 &amp; Clinical Ethics</p>
+</div>
+<div class="flex flex-wrap gap-1.5 pt-2 border-t border-outline-variant/40">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]">assignment</span>
+              APC: Assignment (CLO3)
+            </span>
+</div>
+</article>
+<!-- W13 -->
+<article class="week-card glass-card rounded-xl p-4 flex flex-col justify-between gap-3" data-clos="">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">W13</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">11–17 Jan</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Hospital Telemetry &amp; IoMT Integration</p>
+</div>
+</article>
+<!-- W14: Lab 2 & Assignment ECITIE Release -->
+<article class="week-card glass-card rounded-xl p-4 flex flex-col justify-between gap-3" data-clos="CLO2 CLO3">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">W14</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">18–24 Jan</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Course Revision &amp; Final Exam Briefing</p>
+</div>
+<div class="flex flex-wrap gap-1.5 pt-2 border-t border-outline-variant/40">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]">publish</span>
+              ECITIE: Lab 2 (CLO2)
+            </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]">publish</span>
+              ECITIE: Assignment (CLO3)
+            </span>
+</div>
+</article>
+<!-- W15 -->
+<article class="week-card glass-card rounded-xl p-4 flex flex-col justify-between gap-3" data-clos="">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">W15</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">25–31 Jan</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Study Week &amp; Consultation</p>
+</div>
+</article>
+<!-- W16-17: Final Exam -->
+<article class="week-card glass-card rounded-xl p-4 flex flex-col justify-between gap-3 sm:col-span-2 lg:col-span-1" data-clos="CLO1">
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">W16–17</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">1–14 Feb</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Final Examination Period</p>
+</div>
+<div class="flex flex-wrap gap-1.5 pt-2 border-t border-outline-variant/40">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]">edit_document</span>
+              APC: Final Exam (CLO1)
+            </span>
+</div>
+</article>
+</section>
+</main>
+</div>
+<script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const sideNav = document.getElementById('side-nav');
+    if (mobileMenuBtn && sideNav) {
+      mobileMenuBtn.addEventListener('click', () => {
+        sideNav.classList.toggle('-translate-x-full');
+      });
+    }
+
+    const cloCards = document.querySelectorAll('.clo-card');
+    const weekCards = document.querySelectorAll('.week-card');
+    const resetBtn = document.getElementById('reset-filter-btn');
+    let activeClo = null;
+
+    function applyFilter(clo) {
+      activeClo = clo;
+      cloCards.forEach((card) => {
+        const isSelected = card.dataset.clo === clo;
+        card.classList.toggle('ring-2', isSelected);
+        card.classList.toggle('ring-secondary-container', isSelected);
+        card.classList.toggle('opacity-50', clo !== null && !isSelected);
+      });
+
+      weekCards.forEach((week) => {
+        if (!clo) {
+          week.classList.remove('opacity-40');
+          return;
+        }
+        const clos = (week.dataset.clos || '').split(' ').filter(Boolean);
+        if (clos.includes(clo)) {
+          week.classList.remove('opacity-40');
+        } else {
+          week.classList.add('opacity-40');
+        }
+      });
+
+      if (clo) {
+        resetBtn.classList.remove('hidden');
+        resetBtn.classList.add('inline-flex');
+      } else {
+        resetBtn.classList.add('hidden');
+        resetBtn.classList.remove('inline-flex');
+      }
+    }
+
+    cloCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const selected = card.dataset.clo;
+        applyFilter(activeClo === selected ? null : selected);
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => applyFilter(null));
+    }
+  </script>
+</body></html>

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CLOCheck | UniKL BMI — BMB23303 Home Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary": "#ffffff",
+            "secondary": "#a73a00",
+            "on-error": "#ffffff",
+            "tertiary-container": "#2a1700",
+            "surface-container-high": "#e6e8ea",
+            "background": "#f7f9fb",
+            "surface-dim": "#d8dadc",
+            "on-primary-fixed": "#131b2e",
+            "surface-variant": "#e0e3e5",
+            "on-primary-container": "#7c839b",
+            "tertiary-fixed": "#ffddb8",
+            "secondary-container": "#fd651e",
+            "on-error-container": "#93000a",
+            "on-surface-variant": "#45464d",
+            "surface-tint": "#565e74",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#e0e3e5",
+            "primary-fixed-dim": "#bec6e0",
+            "primary-container": "#131b2e",
+            "on-secondary-fixed-variant": "#7f2b00",
+            "on-tertiary-container": "#b87500",
+            "surface": "#f7f9fb",
+            "secondary-fixed-dim": "#ffb599",
+            "tertiary-fixed-dim": "#ffb95f",
+            "on-tertiary-fixed": "#2a1700",
+            "on-secondary-container": "#571a00",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "surface-container": "#eceef0",
+            "primary": "#000000",
+            "inverse-primary": "#bec6e0",
+            "outline": "#76777d",
+            "secondary-fixed": "#ffdbce",
+            "on-primary-fixed-variant": "#3f465c",
+            "surface-container-low": "#f2f4f6",
+            "on-background": "#191c1e",
+            "inverse-surface": "#2d3133",
+            "surface-bright": "#f7f9fb",
+            "tertiary": "#000000",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6",
+            "on-surface": "#191c1e",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#dae2fd",
+            "on-secondary-fixed": "#370e00",
+            "on-tertiary-fixed-variant": "#653e00",
+            "outline-variant": "#c6c6cd"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "title-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 8px 32px rgba(15, 23, 42, 0.06);
+    }
+    .glass-elevated {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 8px 32px rgba(15, 23, 42, 0.06);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen relative overflow-x-hidden">
+<!-- Subtle ambient background accents for glassmorphism depth -->
+<div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+<div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-primary-fixed/40 blur-3xl"></div>
+<div class="absolute top-1/3 -left-24 w-80 h-80 rounded-full bg-secondary-fixed/30 blur-3xl"></div>
+<div class="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-tertiary-fixed/25 blur-3xl"></div>
+</div>
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-6 h-16 bg-surface-container-lowest/80 dark:bg-primary-container/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex items-center gap-4">
+<button aria-label="Toggle navigation" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all duration-200" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex items-center gap-3">
+<img alt="UniKL BMI Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW6iYxYHArRnVv3YQq3r2mLi722xzui7CJt4GxmPGB0ioQcSqhinLRaQ5KE0xpfjpo4btFqL47RKwO-jA7MTm1r4B-MXSFsUvR9kJ8MeOzA52rXLkji9ohNH4nJSgE3XSuNfRq8FCK_6769gUaErtwk1G35HPZ9dOYSzqafHxv-wZBUXk6AU_iOTJSxJxnEc1InkTkB5V1mQyx3KjyGKhkKcPp_SsWw1lzEILhIQYPyqfNWgxFnH1p"/>
+<span class="font-title-lg text-title-lg font-bold tracking-tight text-primary dark:text-inverse-primary">CLOCheck | UniKL BMI</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md">
+        BMB23303
+      </span>
+<span class="hidden md:inline-flex items-center px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md">
+        Course Leader
+      </span>
+<button aria-label="Notifications" class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary-container"></span>
+</button>
+<div class="flex items-center gap-2.5 pl-2">
+<img alt="Dr. Ahmad Razak profile avatar" class="w-9 h-9 rounded-full object-cover border border-outline-variant/60" data-alt="A professional studio portrait of Dr. Ahmad Razak, a Malaysian male engineering lecturer in his forties wearing a neat navy blazer and crisp white collared shirt. Soft, high-key natural lighting against a clean, minimalist light-mode academic office background with subtle glassmorphism depth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIu4E79nQ5cfiFteahGiBo5r46D755e4OqPQ2MWl-Cb-jt_aEcqd_aTebJc7HSqpVfcPJjWoj-X2l5y5rmMFrmn5eNVKNW4qgPEvJi2D_wXxrq2is5sTf7ZLLjuzbWwYPoVefa9bZJTvnbhv-Yk0esoSrL0z1KtgtSMezZCXoGGqdK_9evYO4iyf2bgarrfTGsied6-WtOEetmql_C24dSR0axBO1w0dn1Gl8j9EY"/>
+<div class="hidden xl:block text-left">
+<p class="font-label-md text-label-md text-on-surface">Dr. Ahmad Razak</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Medical Electronics</p>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 bottom-0 w-64 z-30 flex flex-col justify-between p-4 bg-surface-container-lowest/80 dark:bg-primary-container/80 backdrop-blur-md border-r border-outline-variant/40 dark:border-outline/40 shadow-sm dark:shadow-none transform -translate-x-full lg:translate-x-0 transition-transform duration-200" id="side-nav">
+<div class="space-y-6">
+<!-- Course Badge Header -->
+<div class="p-3.5 rounded-xl bg-surface-container-low/90 border border-outline-variant/40 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-lg">medical_services</span>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md font-bold text-primary dark:text-inverse-primary truncate">BMB23303</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Oct 2026 Semester</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Sidebar Navigation" class="space-y-1">
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-primary dark:text-inverse-primary font-bold border-l-4 border-secondary dark:border-secondary-container pl-3 bg-surface-container/60 hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">home</span>
+<span>Home</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">timeline</span>
+<span>Timeline &amp; Course Map</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+<span>Instrument Check</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">upload_file</span>
+<span>Submissions</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">grading</span>
+<span>Marking Studio</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>CLO Analytics</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Course Info -->
+<div class="p-3.5 rounded-xl bg-surface-container-low/80 border border-outline-variant/40">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">CLO Compliance</span>
+<span class="font-label-md text-label-md text-primary tabular-nums">68%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 68%;"></div>
+</div>
+<p class="mt-2 font-body-sm text-body-sm text-on-surface-variant">Introduction to Medical Devices and System</p>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:pl-64 min-h-[calc(100vh-4rem)]">
+<div class="max-w-[1440px] mx-auto p-space-md md:p-space-lg space-y-space-lg">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div>
+<p class="font-label-md text-label-md text-secondary">BMB23303 • Introduction to Medical Devices and System</p>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mt-1">
+            Course Leader Dashboard
+          </h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg glass-card font-label-lg text-label-lg text-on-surface hover:bg-surface-container transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export Audit Pack</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:opacity-95 transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">add_task</span>
+<span>New Instrument Check</span>
+</button>
+</div>
+</div>
+<!-- Top Banner: Current Week & APC Milestone Alert -->
+<section class="glass-card rounded-xl p-space-lg">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+<div class="lg:col-span-7 flex items-start gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">calendar_today</span>
+</div>
+<div>
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md tabular-nums">
+                  Current Week: Week 8 (7–13 Dec 2026)
+                </span>
+<span class="font-label-md text-label-md text-on-surface-variant">Oct 2026 Semester</span>
+</div>
+<h2 class="font-title-lg text-title-lg text-on-surface mt-2">
+                Topic 3.3 Infusion pump, syringe pump, anaesthetic machine
+              </h2>
+</div>
+</div>
+<div class="lg:col-span-5">
+<div class="p-4 rounded-xl bg-secondary-fixed/70 border border-secondary/20 flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[22px] shrink-0 mt-0.5">notification_important</span>
+<div>
+<p class="font-label-md text-label-md text-on-secondary-fixed">APC Milestone Alert</p>
+<p class="font-body-md text-body-md text-on-secondary-fixed-variant mt-0.5">
+                  Quiz &amp; Lab 1 Mark Release in ECITIE due this week (7–13 Dec 2026).
+                </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Four Frosted Glass KPI / Action Cards -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter">
+<!-- Card 1: To-Check Briefs -->
+<article class="glass-card rounded-xl p-space-lg flex flex-col justify-between gap-4 hover:shadow-md transition-shadow duration-200">
+<div class="flex items-start justify-between gap-3">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">To-Check Briefs</p>
+<p class="font-headline-md text-headline-md text-on-surface mt-1 tabular-nums">1</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">error</span>
+<span>1 Open Fail</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Lab 1 IC-09 PC/HOS validation blank
+          </p>
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-secondary hover:underline" href="#">
+<span>Resolve in Instrument Check</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</article>
+<!-- Card 2: To-Mark Submissions -->
+<article class="glass-card rounded-xl p-space-lg flex flex-col justify-between gap-4 hover:shadow-md transition-shadow duration-200">
+<div class="flex items-start justify-between gap-3">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">To-Mark Submissions</p>
+<p class="font-headline-md text-headline-md text-on-surface mt-1 tabular-nums">18</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">pending_actions</span>
+<span>Pending</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            18 Lab 1 reports pending
+          </p>
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-secondary hover:underline" href="#">
+<span>Open Marking Studio</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</article>
+<!-- Card 3: Overdue Releases -->
+<article class="glass-card rounded-xl p-space-lg flex flex-col justify-between gap-4 hover:shadow-md transition-shadow duration-200">
+<div class="flex items-start justify-between gap-3">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Overdue Releases</p>
+<p class="font-headline-md text-headline-md text-on-surface mt-1 tabular-nums">0</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span>On-Time</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            0 overdue, 2 due W8
+          </p>
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-secondary hover:underline" href="#">
+<span>View ECITIE Schedule</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</article>
+<!-- Card 4: Upcoming APC Milestones -->
+<article class="glass-card rounded-xl p-space-lg flex flex-col justify-between gap-4 hover:shadow-md transition-shadow duration-200">
+<div class="flex items-start justify-between gap-3">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Upcoming APC Milestones</p>
+<p class="font-headline-md text-headline-md text-on-surface mt-1 tabular-nums">W9</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span>7-Day Reminder</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Lab 2 conduct W9: 14–20 Dec 2026
+          </p>
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-secondary hover:underline" href="#">
+<span>View Timeline &amp; Course Map</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</article>
+</section>
+<!-- Bottom Grid: Assessment Status Overview Table + Compact Recent Audit Log Panel -->
+<section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter">
+<!-- Assessment Status Overview Table (8 cols) -->
+<div class="xl:col-span-8 glass-card rounded-xl p-space-lg">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-space-md">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Assessment Status Overview</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">BMB23303 weightage, CLO mapping, and brief validation status</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-md text-label-md tabular-nums">
+              Total Weightage: 100%
+            </span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/50 text-on-surface-variant font-label-md text-label-md">
+<th class="py-3 pr-4">Assessment</th>
+<th class="py-3 px-4">Weightage</th>
+<th class="py-3 px-4">CLO</th>
+<th class="py-3 px-4">Target Week</th>
+<th class="py-3 pl-4">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30 font-body-md text-body-md">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 pr-4 font-title-md text-title-md text-on-surface">QUIZ</td>
+<td class="py-3.5 px-4 tabular-nums">10%</td>
+<td class="py-3.5 px-4">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">CLO1</span>
+</td>
+<td class="py-3.5 px-4 tabular-nums">W4</td>
+<td class="py-3.5 pl-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">hourglass_empty</span>
+<span>Awaiting Brief</span>
+</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 pr-4 font-title-md text-title-md text-on-surface">LAB1</td>
+<td class="py-3.5 px-4 tabular-nums">15%</td>
+<td class="py-3.5 px-4">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">CLO2</span>
+</td>
+<td class="py-3.5 px-4 tabular-nums">W6</td>
+<td class="py-3.5 pl-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">gpp_maybe</span>
+<span>Pending Validation</span>
+</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 pr-4 font-title-md text-title-md text-on-surface">LAB2</td>
+<td class="py-3.5 px-4 tabular-nums">15%</td>
+<td class="py-3.5 px-4">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">CLO2</span>
+</td>
+<td class="py-3.5 px-4 tabular-nums">W9</td>
+<td class="py-3.5 pl-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">hourglass_empty</span>
+<span>Awaiting Brief</span>
+</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 pr-4 font-title-md text-title-md text-on-surface">ASG</td>
+<td class="py-3.5 px-4 tabular-nums">20%</td>
+<td class="py-3.5 px-4">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">CLO3</span>
+</td>
+<td class="py-3.5 px-4 tabular-nums">W12</td>
+<td class="py-3.5 pl-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">hourglass_empty</span>
+<span>Awaiting Brief</span>
+</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 pr-4 font-title-md text-title-md text-on-surface">FINAL</td>
+<td class="py-3.5 px-4 tabular-nums">40%</td>
+<td class="py-3.5 px-4">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">CLO1</span>
+</td>
+<td class="py-3.5 px-4 tabular-nums">W16–17</td>
+<td class="py-3.5 pl-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+<span>External</span>
+</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Compact Recent Audit Log Panel (4 cols) -->
+<div class="xl:col-span-4 glass-card rounded-xl p-space-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recent Audit Log</h2>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">history</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-start gap-3 pb-3.5 border-b border-outline-variant/30">
+<div class="w-8 h-8 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface">IC-09 Validation Flagged</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Lab 1 PC/HOS validation field left blank</p>
+<p class="font-label-sm text-label-sm text-outline mt-1 tabular-nums">Today, 09:42 AM</p>
+</div>
+</div>
+<div class="flex items-start gap-3 pb-3.5 border-b border-outline-variant/30">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed text-on-primary-fixed flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">upload_file</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface">18 Lab 1 Reports Received</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Batch submission synced from ECITIE</p>
+<p class="font-label-sm text-label-sm text-outline mt-1 tabular-nums">Yesterday, 04:15 PM</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">event_upcoming</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface">W8 APC Reminder Triggered</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Quiz &amp; Lab 1 mark release due 13 Dec</p>
+<p class="font-label-sm text-label-sm text-outline mt-1 tabular-nums">7 Dec 2026, 08:00 AM</p>
+</div>
+</div>
+</div>
+</div>
+<a class="mt-space-md inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-lg bg-surface-container-low hover:bg-surface-container font-label-md text-label-md text-on-surface transition-colors" href="#">
+<span>View Full Audit Trail</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</section>
+</div>
+</main>
+<script>
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const sideNav = document.getElementById("side-nav");
+    if (mobileMenuBtn && sideNav) {
+      mobileMenuBtn.addEventListener("click", () => {
+        sideNav.classList.toggle("-translate-x-full");
+      });
+    }
+  </script>
+</body></html>

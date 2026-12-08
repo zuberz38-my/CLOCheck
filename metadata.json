@@ -1,0 +1,6 @@
+{
+  "name": "CLOCheck | UniKL BMI",
+  "description": "Course Learning Outcome compliance, assessment instrument verification, blind marking studio, and attainment analytics portal for UniKL BMI (BMB23303).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CLOCheck | UniKL BMI — CLO Attainment Analytics (BMB23303)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary": "#ffffff",
+            "secondary": "#a73a00",
+            "on-error": "#ffffff",
+            "tertiary-container": "#2a1700",
+            "surface-container-high": "#e6e8ea",
+            "background": "#f7f9fb",
+            "surface-dim": "#d8dadc",
+            "on-primary-fixed": "#131b2e",
+            "surface-variant": "#e0e3e5",
+            "on-primary-container": "#7c839b",
+            "tertiary-fixed": "#ffddb8",
+            "secondary-container": "#fd651e",
+            "on-error-container": "#93000a",
+            "on-surface-variant": "#45464d",
+            "surface-tint": "#565e74",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#e0e3e5",
+            "primary-fixed-dim": "#bec6e0",
+            "primary-container": "#131b2e",
+            "on-secondary-fixed-variant": "#7f2b00",
+            "on-tertiary-container": "#b87500",
+            "surface": "#f7f9fb",
+            "secondary-fixed-dim": "#ffb599",
+            "tertiary-fixed-dim": "#ffb95f",
+            "on-tertiary-fixed": "#2a1700",
+            "on-secondary-container": "#571a00",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "surface-container": "#eceef0",
+            "primary": "#000000",
+            "inverse-primary": "#bec6e0",
+            "outline": "#76777d",
+            "secondary-fixed": "#ffdbce",
+            "on-primary-fixed-variant": "#3f465c",
+            "surface-container-low": "#f2f4f6",
+            "on-background": "#191c1e",
+            "inverse-surface": "#2d3133",
+            "surface-bright": "#f7f9fb",
+            "tertiary": "#000000",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6",
+            "on-surface": "#191c1e",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#dae2fd",
+            "on-secondary-fixed": "#370e00",
+            "on-tertiary-fixed-variant": "#653e00",
+            "outline-variant": "#c6c6cd"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "title-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 8px 32px rgba(15, 23, 42, 0.06);
+    }
+    .glass-overlay {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-6 h-16 bg-surface-container-lowest/80 dark:bg-primary-container/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex items-center gap-4">
+<button aria-label="Toggle navigation" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-all duration-200 active:scale-95" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+<span class="font-title-lg text-title-lg font-bold text-primary dark:text-inverse-primary tracking-tight">CLOCheck | UniKL BMI</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="hidden sm:flex items-center gap-2">
+<span class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md">BMB23303</span>
+<span class="px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md">Course Leader</span>
+</div>
+<button aria-label="Notifications" class="relative p-2 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary-container"></span>
+</button>
+<div class="flex items-center gap-2.5 pl-2">
+<img alt="Dr. Ahmad Razak profile avatar" class="w-9 h-9 rounded-full object-cover ring-2 ring-surface-container-highest" data-alt="Professional academic headshot of Dr. Ahmad Razak, a Malaysian engineering lecturer in his 40s wearing a crisp white shirt and dark navy blazer, soft studio lighting against a clean light-mode minimalist background, confident and approachable expression, modern university LMS aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBta9BBvEn6pHUj7EP1VL4aApz9Qht8Eo74SrMIhQttqn4ybJwyT1JPoo2hFFjWlLQfmWgCeoRqkVAs9hYOfWn5h0tsjzfEim6q31ys5RU14ZsAwUW-uuWUFWRWBoz60xvMPHZQuaoaUHjOyep5jYKCSCyV-PWVy9HxAIY_P5DNrHtg0yG-1_ljxawMMvOumrkkR-kU0FRgwi_HHEaIjwav2jO7JbTLIyFdLB524bE"/>
+<div class="hidden md:block text-left">
+<p class="font-label-md text-label-md text-on-surface leading-tight">Dr. Ahmad Razak</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">UniKL BMI</p>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 bottom-0 w-64 z-30 hidden lg:flex flex-col justify-between p-4 bg-surface-container-lowest/80 dark:bg-primary-container/80 backdrop-blur-md border-r border-outline-variant/40 dark:border-outline/40 shadow-sm dark:shadow-none" id="side-nav">
+<div class="space-y-6">
+<!-- Course Header Badge -->
+<div class="p-3.5 rounded-xl bg-surface-container-low/90 border border-outline-variant/30 flex items-center gap-3">
+<div aria-label="UniKL BMI BMB23303 course badge" class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div class="min-w-0">
+<p class="font-title-md text-title-md font-bold text-primary dark:text-inverse-primary truncate">BMB23303</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">Oct 2026 Semester</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Main Navigation" class="space-y-1">
+<a class="flex items-center gap-3 py-2.5 text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface rounded-lg active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">home</span>
+<span>Home</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface rounded-lg active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">timeline</span>
+<span>Timeline &amp; Course Map</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface rounded-lg active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+<span>Instrument Check</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface rounded-lg active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">upload_file</span>
+<span>Submissions</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface rounded-lg active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">grading</span>
+<span>Marking Studio</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2.5 text-primary dark:text-inverse-primary font-bold border-l-4 border-secondary dark:border-secondary-container pl-3 bg-surface-container-low/70 rounded-r-lg hover:bg-surface-container dark:hover:bg-inverse-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span>CLO Analytics</span>
+</a>
+</nav>
+</div>
+<!-- Accreditation Status Footer -->
+<div class="p-3.5 rounded-xl bg-surface-container-low/80 border border-outline-variant/30 space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">MQA / ETAC Audit</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">In Progress</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">2 of 4 assessments finalized for Oct 2026.</p>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:pl-64 min-h-[calc(100vh-4rem)]">
+<div class="max-w-7xl mx-auto p-space-md sm:p-space-lg space-y-space-lg">
+<!-- Page Header & Top Filter Bar -->
+<section class="space-y-4">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md mb-1">
+<span>BMB23303</span>
+<span>•</span>
+<span>Oct 2026 Semester</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">CLO Attainment Analytics</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg glass-card text-on-surface font-label-lg text-label-lg hover:bg-surface-container transition-all duration-200 active:scale-95" id="export-csv-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">table_view</span>
+<span>Export CSV</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-on-primary-fixed-variant transition-all duration-200 active:scale-95 shadow-sm" id="export-pdf-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>Export PDF</span>
+</button>
+</div>
+</div>
+<!-- Frosted Filter Bar -->
+<div class="glass-card rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="flex flex-wrap items-center gap-4">
+<!-- Cohort Selector -->
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Cohort:</span>
+<div aria-label="Cohort selector" class="inline-flex p-1 rounded-lg bg-surface-container-low border border-outline-variant/40" role="group">
+<button class="cohort-btn px-3 py-1.5 rounded-md font-label-md text-label-md bg-primary-container text-on-primary shadow-sm transition-all" data-cohort="all" type="button">All Groups</button>
+<button class="cohort-btn px-3 py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-cohort="A" type="button">Group A</button>
+<button class="cohort-btn px-3 py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" data-cohort="B" type="button">Group B</button>
+</div>
+</div>
+<!-- Attainment Threshold -->
+<div class="flex items-center gap-3 pl-0 lg:pl-4 lg:border-l border-outline-variant/40">
+<label class="font-label-md text-label-md text-on-surface-variant whitespace-nowrap" for="threshold-slider">Attainment Threshold:</label>
+<input class="w-28 accent-secondary-container cursor-pointer" id="threshold-slider" max="80" min="40" step="5" type="range" value="50"/>
+<span class="px-2.5 py-1 rounded-md bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md tabular-nums" id="threshold-badge">50%</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px] text-secondary">info</span>
+<span>Provisional data updates automatically as marks are finalized.</span>
+</div>
+</div>
+</section>
+<!-- Three Frosted-Glass CLO Summary Cards -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- CLO1 Card -->
+<article class="glass-card rounded-xl p-space-lg flex flex-col justify-between space-y-4">
+<div class="flex items-start justify-between gap-2">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-title-lg text-title-lg font-bold text-primary">CLO1</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm tabular-nums">50% Weight</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Engineering Knowledge &amp; Principles</p>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm shrink-0">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span>Provisional</span>
+</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-md text-headline-md text-primary tabular-nums" id="clo1-avg">64.2%</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Quiz marked, Final pending</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary-container rounded-full transition-all duration-300" id="clo1-bar" style="width: 64.2%"></div>
+</div>
+</article>
+<!-- CLO2 Card -->
+<article class="glass-card rounded-xl p-space-lg flex flex-col justify-between space-y-4">
+<div class="flex items-start justify-between gap-2">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-title-lg text-title-lg font-bold text-primary">CLO2</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm tabular-nums">30% Weight</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Laboratory Investigation &amp; Analysis</p>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm shrink-0">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span>Provisional</span>
+</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-md text-headline-md text-primary tabular-nums" id="clo2-avg">58.5%</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Lab 1 marked, Lab 2 pending</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full transition-all duration-300" id="clo2-bar" style="width: 58.5%"></div>
+</div>
+</article>
+<!-- CLO3 Card -->
+<article class="glass-card rounded-xl p-space-lg flex flex-col justify-between space-y-4">
+<div class="flex items-start justify-between gap-2">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-title-lg text-title-lg font-bold text-primary">CLO3</span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm tabular-nums">20% Weight</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Design &amp; Technical Communication</p>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm shrink-0">
+<span class="material-symbols-outlined text-[14px]">hourglass_empty</span>
+<span>Awaiting</span>
+</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-md text-headline-md text-on-surface-variant tabular-nums" id="clo3-avg">--%</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Awaiting Assignment</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-outline-variant rounded-full" style="width: 0%"></div>
+</div>
+</article>
+</section>
+<!-- Main Visualizations: Bento Grid -->
+<section class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg">
+<!-- 1) Cohort CLO Attainment Bar Chart -->
+<div class="xl:col-span-5 glass-card rounded-xl p-space-lg flex flex-col justify-between space-y-6">
+<div class="flex items-start justify-between gap-2">
+<div>
+<h2 class="font-title-lg text-title-lg text-primary">Cohort CLO Attainment</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Average attainment vs. <span class="font-semibold text-secondary" id="chart-threshold-label">50%</span> threshold</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+              Threshold Line
+            </span>
+</div>
+<!-- Bar Chart Canvas -->
+<div class="relative h-64 pt-6 pb-8 px-4 flex items-end justify-around gap-6 border-b border-outline-variant/40">
+<!-- Threshold Line -->
+<div class="absolute left-0 right-0 border-t-2 border-dashed border-secondary-container z-10 pointer-events-none transition-all duration-300" id="threshold-line" style="bottom: calc(50% + 2rem);">
+<span class="absolute right-2 -top-6 px-2 py-0.5 rounded bg-secondary-container text-on-secondary font-label-sm text-label-sm tabular-nums shadow-sm" id="threshold-line-tag">50%</span>
+</div>
+<!-- Bar CLO1 -->
+<div class="flex flex-col items-center gap-2 w-20 z-0">
+<span class="font-label-md text-label-md text-primary tabular-nums" id="chart-clo1-val">64.2%</span>
+<div class="w-full h-44 bg-surface-container-low/80 rounded-t-lg flex items-end overflow-hidden border border-outline-variant/30">
+<div class="w-full bg-primary-container rounded-t-lg transition-all duration-300" id="chart-clo1-bar" style="height: 64.2%;"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">CLO1</span>
+</div>
+<!-- Bar CLO2 -->
+<div class="flex flex-col items-center gap-2 w-20 z-0">
+<span class="font-label-md text-label-md text-primary tabular-nums" id="chart-clo2-val">58.5%</span>
+<div class="w-full h-44 bg-surface-container-low/80 rounded-t-lg flex items-end overflow-hidden border border-outline-variant/30">
+<div class="w-full bg-secondary-container rounded-t-lg transition-all duration-300" id="chart-clo2-bar" style="height: 58.5%;"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">CLO2</span>
+</div>
+<!-- Bar CLO3 -->
+<div class="flex flex-col items-center gap-2 w-20 z-0">
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums">0%</span>
+<div class="w-full h-44 bg-surface-container-low/80 rounded-t-lg flex items-end overflow-hidden border border-outline-variant/30">
+<div class="w-full bg-outline-variant rounded-t-lg" style="height: 0%;"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">CLO3</span>
+</div>
+</div>
+<!-- Summary Footer -->
+<div class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant pt-1">
+<span>Students meeting all active CLOs:</span>
+<span class="font-label-lg text-label-lg text-primary tabular-nums" id="pass-rate-label">75% (6 / 8)</span>
+</div>
+</div>
+<!-- 2) Student-by-CLO Attainment Heatmap Table -->
+<div class="xl:col-span-7 glass-card rounded-xl p-space-lg flex flex-col space-y-4">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<h2 class="font-title-lg text-title-lg text-primary">Student-by-CLO Attainment Heatmap</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Individual student percentages with below-threshold warning flags</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-md text-label-md self-start sm:self-auto" id="at-risk-count">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+<span>2 Below Threshold</span>
+</span>
+</div>
+<div class="overflow-x-auto -mx-space-lg px-space-lg">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/50 text-on-surface-variant font-label-md text-label-md">
+<th class="py-3 pr-4">Student</th>
+<th class="py-3 px-3 text-center">Group</th>
+<th class="py-3 px-3 text-center">CLO1 (50%)</th>
+<th class="py-3 px-3 text-center">CLO2 (30%)</th>
+<th class="py-3 px-3 text-center">CLO3 (20%)</th>
+<th class="py-3 pl-3 text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30 font-body-md text-body-md" id="heatmap-tbody">
+<!-- Populated by JS -->
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 px-4 py-3 rounded-xl glass-overlay text-on-surface shadow-lg" id="toast">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<span class="font-label-lg text-label-lg" id="toast-msg">Exported successfully.</span>
+</div>
+<script>
+    const students = [
+      { id: "52213124001", name: "Nurul Aina Binti Zulkifli", group: "A", clo1: 78, clo2: 72, clo3: null, status: "Provisional" },
+      { id: "52213124002", name: "Muhammad Irfan Bin Hakim", group: "A", clo1: 44, clo2: 61, clo3: null, status: "Provisional" },
+      { id: "52213124003", name: "Tan Wei Ming", group: "A", clo1: 82, clo2: 79, clo3: null, status: "Provisional" },
+      { id: "52213124004", name: "Siti Sarah Binti Roslan", group: "A", clo1: 56, clo2: 53, clo3: null, status: "Provisional" },
+      { id: "52213124005", name: "Kavitha A/P Subramaniam", group: "B", clo1: 71, clo2: 66, clo3: null, status: "Provisional" },
+      { id: "52213124006", name: "Amirul Mukminin Bin Azmi", group: "B", clo1: 48, clo2: 42, clo3: null, status: "Provisional" },
+      { id: "52213124007", name: "Lim Jia Yi", group: "B", clo1: 69, clo2: 55, clo3: null, status: "Provisional" },
+      { id: "52213124008", name: "Farah Nabilah Binti Yusof", group: "B", clo1: 66, clo2: 40, clo3: null, status: "Provisional" }
+    ];
+
+    let currentCohort = "all";
+    let currentThreshold = 50;
+
+    function getCellClass(val, threshold) {
+      if (val === null) return "bg-surface-container-low text-on-surface-variant";
+      if (val < threshold) return "bg-error-container text-on-error-container font-semibold";
+      if (val >= 70) return "bg-primary-fixed text-on-primary-fixed font-semibold";
+      return "bg-surface-container text-on-surface";
+    }
+
+    function renderDashboard() {
+      const filtered = currentCohort === "all"
+        ? students
+        : students.filter(s => s.group === currentCohort);
+
+      const clo1Avg = (filtered.reduce((acc, s) => acc + s.clo1, 0) / filtered.length).toFixed(1);
+      const clo2Avg = (filtered.reduce((acc, s) => acc + s.clo2, 0) / filtered.length).toFixed(1);
+
+      // Update Summary Cards
+      document.getElementById("clo1-avg").textContent = `${clo1Avg}%`;
+      document.getElementById("clo1-bar").style.width = `${clo1Avg}%`;
+      document.getElementById("clo2-avg").textContent = `${clo2Avg}%`;
+      document.getElementById("clo2-bar").style.width = `${clo2Avg}%`;
+
+      // Update Bar Chart
+      document.getElementById("chart-clo1-val").textContent = `${clo1Avg}%`;
+      document.getElementById("chart-clo1-bar").style.height = `${clo1Avg}%`;
+      document.getElementById("chart-clo2-val").textContent = `${clo2Avg}%`;
+      document.getElementById("chart-clo2-bar").style.height = `${clo2Avg}%`;
+
+      // Update Threshold Line
+      document.getElementById("chart-threshold-label").textContent = `${currentThreshold}%`;
+      document.getElementById("threshold-line").style.bottom = `calc(${currentThreshold}% * 0.68 + 2rem)`;
+      document.getElementById("threshold-line-tag").textContent = `${currentThreshold}%`;
+
+      // Count below threshold
+      let atRisk = 0;
+      const tbody = document.getElementById("heatmap-tbody");
+      tbody.innerHTML = "";
+
+      filtered.forEach(s => {
+        const isBelow = s.clo1 < currentThreshold || s.clo2 < currentThreshold;
+        if (isBelow) atRisk++;
+
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-surface-container-low/60 transition-colors";
+        tr.innerHTML = `
+          <td class="py-3 pr-4">
+            <div class="font-label-lg text-label-lg text-on-surface">${s.name}</div>
+            <div class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">${s.id}</div>
+          </td>
+          <td class="py-3 px-3 text-center">
+            <span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">Grp ${s.group}</span>
+          </td>
+          <td class="py-3 px-3 text-center">
+            <span class="inline-block w-14 py-1 rounded-md font-label-md text-label-md tabular-nums ${getCellClass(s.clo1, currentThreshold)}">${s.clo1}%</span>
+          </td>
+          <td class="py-3 px-3 text-center">
+            <span class="inline-block w-14 py-1 rounded-md font-label-md text-label-md tabular-nums ${getCellClass(s.clo2, currentThreshold)}">${s.clo2}%</span>
+          </td>
+          <td class="py-3 px-3 text-center">
+            <span class="inline-block w-14 py-1 rounded-md font-label-md text-label-md tabular-nums ${getCellClass(s.clo3, currentThreshold)}">--</span>
+          </td>
+          <td class="py-3 pl-3 text-right">
+            ${isBelow
+              ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">
+                   <span class="material-symbols-outlined text-[14px]">warning</span>
+                   <span>Below ${currentThreshold}%</span>
+                 </span>`
+              : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+                   <span class="material-symbols-outlined text-[14px]">schedule</span>
+                   <span>${s.status}</span>
+                 </span>`
+            }
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const passCount = filtered.length - atRisk;
+      const passRate = Math.round((passCount / filtered.length) * 100);
+      document.getElementById("pass-rate-label").textContent = `${passRate}% (${passCount} / ${filtered.length})`;
+      document.getElementById("at-risk-count").innerHTML = `
+        <span class="material-symbols-outlined text-[16px]">warning</span>
+        <span>${atRisk} Below Threshold</span>
+      `;
+    }
+
+    // Cohort Buttons
+    document.querySelectorAll(".cohort-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cohort-btn").forEach(b => {
+          b.classList.remove("bg-primary-container", "text-on-primary", "shadow-sm");
+          b.classList.add("text-on-surface-variant");
+        });
+        btn.classList.add("bg-primary-container", "text-on-primary", "shadow-sm");
+        btn.classList.remove("text-on-surface-variant");
+        currentCohort = btn.dataset.cohort;
+        renderDashboard();
+      });
+    });
+
+    // Threshold Slider
+    const slider = document.getElementById("threshold-slider");
+    slider.addEventListener("input", (e) => {
+      currentThreshold = parseInt(e.target.value, 10);
+      document.getElementById("threshold-badge").textContent = `${currentThreshold}%`;
+      renderDashboard();
+    });
+
+    // Mobile Menu Toggle
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      const nav = document.getElementById("side-nav");
+      nav.classList.toggle("hidden");
+      nav.classList.toggle("flex");
+    });
+
+    // Export Toast
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 2800);
+    }
+
+    document.getElementById("export-csv-btn").addEventListener("click", () => showToast("CLO Analytics exported as CSV."));
+    document.getElementById("export-pdf-btn").addEventListener("click", () => showToast("CLO Analytics report exported as PDF."));
+
+    renderDashboard();
+  </script>
+</body></html>
